@@ -1,0 +1,83 @@
+/*
+  styles.css
+  Grid-based layout inspired by the provided reference.
+  Change colors and spacing using the :root variables below.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital@1&family=Inter:wght@400;700&display=swap');
+
+:root{
+  /* Change these to try different fonts */
+  --font-heading: 'Bebas Neue', 'Anton', 'Oswald', sans-serif; /* change heading font */
+  --font-serif: 'Playfair Display', 'Merriweather', serif;     /* change tagline serif */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* body/UI */
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: rgba(0,0,0,0.65);
+  --gap: 28px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:36px}
+
+/* Top header */
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:2px solid var(--fg);padding-bottom:22px}
+.top-left{padding-left:6px}
+.brand{font-family:Oswald, Impact, sans-serif;font-size:28px;letter-spacing:1px}
+.brand .underline{border-bottom:4px solid var(--fg);padding-bottom:2px}
+.top-center{text-align:center}
+.tag{font-family:'Playfair Display', serif;font-style:italic;margin:0;color:var(--muted)}
+.top-right{text-align:right}
+.top-right ul{list-style:none;margin:0;padding:0}
+.top-right li{margin:6px 0;font-weight:700;font-family:Oswald, sans-serif}
+
+/* Main grid */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:220px 340px 80px;gap:0;margin-top:18px}
+.grid > *{border-left:2px solid var(--fg);border-top:2px solid var(--fg)}
+.grid > *:first-child{border-left:0}
+.grid > *:nth-child(-n+3){border-top:0}
+
+.left-portrait{display:flex;align-items:center;justify-content:center;padding:24px}
+.left-portrait svg{max-width:100%;height:auto}
+
+.center-message{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.center-message h1{font-family:Oswald, sans-serif;font-weight:700;letter-spacing:1px;font-size:34px;margin:0}
+.center-message .cursor{font-size:26px;margin:12px 0}
+
+.right-note{display:flex;align-items:center;justify-content:center;padding:24px}
+.muted-italic{font-family:'Playfair Display', serif;font-style:italic;color:var(--muted);margin:0}
+
+/* Bottom row */
+.bottom{grid-column:1 / 4;display:grid;grid-template-columns:1fr 1fr 1fr}
+.bottom-col{display:flex;align-items:center;justify-content:center;padding:18px;font-family:Oswald, sans-serif;font-weight:700}
+.bottom-col + .bottom-col{border-left:2px solid var(--fg)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .top{grid-template-columns:1fr}
+  .top-right{text-align:left;margin-top:12px}
+  .bottom{grid-template-columns:1fr}
+  .bottom-col + .bottom-col{border-left:0;border-top:2px solid var(--fg)}
+}
+
+/* Apply fonts */
+h1, h2, .site-title, .big-center {
+  font-family: var(--font-heading);
+  text-transform: uppercase; /* optional for that bold-caps look */
+}
+
+.tagline, .muted-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
